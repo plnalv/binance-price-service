@@ -1,0 +1,62 @@
+{
+  "price1":  {
+    "id": 1,
+    "symbol": "BNBUSDT",
+    "price": 550.00,
+    "fetchedAt": "2026-11-26T00:00:00Z"
+  },
+  "price2":  {
+    "id": 2,
+    "symbol": "BNBUSDT",
+    "price": 550.75,
+    "fetchedAt": "2026-11-26T00:00:30Z"
+  },
+  "price3":  {
+    "id": 3,
+    "symbol": "BNBUSDT",
+    "price": 551.20,
+    "fetchedAt": "2026-11-26T00:01:00Z"
+  },
+  "price4":  {
+    "id": 4,
+    "symbol": "BNBUSDT",
+    "price": 550.90,
+    "fetchedAt": "2026-11-26T00:01:30Z"
+  },
+  "price5":  {
+    "id": 5,
+    "symbol": "BNBUSDT",
+    "price": 551.50,
+    "fetchedAt": "2026-11-26T00:02:00Z"
+  },
+  "price6":  {
+    "id": 6,
+    "symbol": "BNBUSDT",
+    "price": 552.10,
+    "fetchedAt": "2026-11-26T00:02:30Z"
+  },
+  "price7":  {
+    "id": 7,
+    "symbol": "BNBUSDT",
+    "price": 551.80,
+    "fetchedAt": "2026-11-26T00:03:00Z"
+  },
+  "price8":  {
+    "id": 8,
+    "symbol": "BNBUSDT",
+    "price": 552.40,
+    "fetchedAt": "2026-11-26T00:03:30Z"
+  },
+  "price9":  {
+    "id": 9,
+    "symbol": "BNBUSDT",
+    "price": 552.90,
+    "fetchedAt": "2026-11-26T00:04:00Z"
+  },
+  "price10": {
+    "id": 10,
+    "symbol": "BNBUSDT",
+    "price": 553.50,
+    "fetchedAt": "2026-11-26T00:04:30Z"
+  }
+}

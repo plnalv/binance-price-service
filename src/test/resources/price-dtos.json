@@ -1,0 +1,52 @@
+{
+  "dto1":  {
+    "symbol": "BNBUSDT",
+    "price": 550.00,
+    "fetchedAt": "2026-11-26T00:00:00Z"
+  },
+  "dto2":  {
+    "symbol": "BNBUSDT",
+    "price": 550.75,
+    "fetchedAt": "2026-11-26T00:00:30Z"
+  },
+  "dto3":  {
+    "symbol": "BNBUSDT",
+    "price": 551.20,
+    "fetchedAt": "2026-11-26T00:01:00Z"
+  },
+  "dto4":  {
+    "symbol": "BNBUSDT",
+    "price": 550.90,
+    "fetchedAt": "2026-11-26T00:01:30Z"
+  },
+  "dto5":  {
+    "symbol": "BNBUSDT",
+    "price": 551.50,
+    "fetchedAt": "2026-11-26T00:02:00Z"
+  },
+  "dto6":  {
+    "symbol": "BNBUSDT",
+    "price": 552.10,
+    "fetchedAt": "2026-11-26T00:02:30Z"
+  },
+  "dto7":  {
+    "symbol": "BNBUSDT",
+    "price": 551.80,
+    "fetchedAt": "2026-11-26T00:03:00Z"
+  },
+  "dto8":  {
+    "symbol": "BNBUSDT",
+    "price": 552.40,
+    "fetchedAt": "2026-11-26T00:03:30Z"
+  },
+  "dto9":  {
+    "symbol": "BNBUSDT",
+    "price": 552.90,
+    "fetchedAt": "2026-11-26T00:04:00Z"
+  },
+  "dto10": {
+    "symbol": "BNBUSDT",
+    "price": 553.50,
+    "fetchedAt": "2026-11-26T00:04:30Z"
+  }
+}
