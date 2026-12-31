@@ -1,0 +1,126 @@
+{
+  "upward": [
+    {
+      "id": 101,
+      "symbol": "BNBUSDT",
+      "price": 100.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 102,
+      "symbol": "BNBUSDT",
+      "price": 101.00,
+      "fetchedAt": "2026-11-27T00:00:30Z"
+    },
+    {
+      "id": 103,
+      "symbol": "BNBUSDT",
+      "price": 102.00,
+      "fetchedAt": "2026-11-27T00:01:00Z"
+    },
+    {
+      "id": 104,
+      "symbol": "BNBUSDT",
+      "price": 103.00,
+      "fetchedAt": "2026-11-27T00:01:30Z"
+    }
+  ],
+  "downward": [
+    {
+      "id": 111,
+      "symbol": "BNBUSDT",
+      "price": 103.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 112,
+      "symbol": "BNBUSDT",
+      "price": 102.00,
+      "fetchedAt": "2026-11-27T00:00:30Z"
+    },
+    {
+      "id": 113,
+      "symbol": "BNBUSDT",
+      "price": 101.00,
+      "fetchedAt": "2026-11-27T00:01:00Z"
+    },
+    {
+      "id": 114,
+      "symbol": "BNBUSDT",
+      "price": 100.00,
+      "fetchedAt": "2026-11-27T00:01:30Z"
+    }
+  ],
+  "flat": [
+    {
+      "id": 121,
+      "symbol": "BNBUSDT",
+      "price": 100.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 122,
+      "symbol": "BNBUSDT",
+      "price": 100.02,
+      "fetchedAt": "2026-11-27T00:00:30Z"
+    },
+    {
+      "id": 123,
+      "symbol": "BNBUSDT",
+      "price": 99.99,
+      "fetchedAt": "2026-11-27T00:01:00Z"
+    },
+    {
+      "id": 124,
+      "symbol": "BNBUSDT",
+      "price": 100.01,
+      "fetchedAt": "2026-11-27T00:01:30Z"
+    }
+  ],
+  "tooFew": [
+    {
+      "id": 131,
+      "symbol": "BNBUSDT",
+      "price": 100.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 132,
+      "symbol": "BNBUSDT",
+      "price": 101.00,
+      "fetchedAt": "2026-11-27T00:00:30Z"
+    },
+    {
+      "id": 133,
+      "symbol": "BNBUSDT",
+      "price": 102.00,
+      "fetchedAt": "2026-11-27T00:01:00Z"
+    }
+  ],
+  "sameTime": [
+    {
+      "id": 141,
+      "symbol": "BNBUSDT",
+      "price": 100.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 142,
+      "symbol": "BNBUSDT",
+      "price": 101.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 143,
+      "symbol": "BNBUSDT",
+      "price": 102.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": 144,
+      "symbol": "BNBUSDT",
+      "price": 103.00,
+      "fetchedAt": "2026-11-27T00:00:00Z"
+    }
+  ]
+}

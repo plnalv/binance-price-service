@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: binance-price-tracker
+
+  datasource:
+    url: ${DATASOURCE_URL}
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+binance:
+  url: https://api.binance.com
+  symbol: BNBUSDT
+  poll-interval: ${BINANCE_POLL_INTERVAL}
