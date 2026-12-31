@@ -31,11 +31,19 @@ public class PriceDaoImpl implements PriceDao {
     static final String FIND_PRICES_BY_DATE_RANGE =
         """
         SELECT *
-        FROM prices WHERE symbol = ? AND fetched_at BETWEEN ? AND ?
+        FROM prices 
+        WHERE symbol = ? AND fetched_at BETWEEN ? AND ?
         ORDER BY fetched_at
         LIMIT ? OFFSET ?
         """;
     static final String GET_COUNT = "SELECT COUNT(*) FROM prices WHERE symbol = ? AND fetched_at BETWEEN ? AND ?";
+    static final String FIND_ALL_BY_DATE_RANGE =
+        """
+        SELECT *
+        FROM prices
+        WHERE symbol = ? AND fetched_at BETWEEN ? AND ?
+        ORDER BY fetched_at
+        """;
   }
 
   @Override
@@ -81,4 +89,8 @@ public class PriceDaoImpl implements PriceDao {
     return jdbcTemplate.queryForObject(SQL.GET_COUNT, Long.class, symbol, Timestamp.from(from), Timestamp.from(to));
   }
 
+  @Override
+  public List<Price> getAllByDateRange(String symbol, Instant from, Instant to) {
+    return  jdbcTemplate.query(SQL.FIND_ALL_BY_DATE_RANGE, priceRowMapper, symbol, Timestamp.from(from), Timestamp.from(to));
+  }
 }

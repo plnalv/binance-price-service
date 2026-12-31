@@ -8,6 +8,7 @@ import by.aliyeva.binancepriceservice.model.dto.PriceDto;
 import by.aliyeva.binancepriceservice.model.dto.PricePageResponse;
 import by.aliyeva.binancepriceservice.model.dto.TrendResponse;
 import by.aliyeva.binancepriceservice.model.entity.Price;
+import by.aliyeva.binancepriceservice.model.enums.Trend;
 import by.aliyeva.binancepriceservice.repository.PriceDao;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -19,10 +20,12 @@ public class PriceService {
 
   private final PriceDao priceDao;
   private final PriceMapper priceMapper;
+  private final TrendCalculator trendCalculator;
 
-  public PriceService(PriceDao priceDao, PriceMapper priceMapper) {
+  public PriceService(PriceDao priceDao, PriceMapper priceMapper, TrendCalculator trendCalculator) {
     this.priceDao = priceDao;
     this.priceMapper = priceMapper;
+    this.trendCalculator = trendCalculator;
   }
 
   public void savePrice(String symbol, BigDecimal price) {
@@ -71,8 +74,14 @@ public class PriceService {
     );
   }
 
-  //todo trend
   public TrendResponse getTrend(String symbol, Instant from, Instant to) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    if (from.isAfter(to)) {
+      throw new InvalidRequestException("'from' must not be after to");
+    }
+
+    List<Price> prices = priceDao.getAllByDateRange(symbol, from, to);
+    Trend trend = trendCalculator.calculate(prices);
+
+    return new TrendResponse(symbol, from, to, trend);
   }
 }

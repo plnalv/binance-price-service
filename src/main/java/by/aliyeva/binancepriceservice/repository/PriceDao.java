@@ -17,4 +17,6 @@ public interface PriceDao {
   List<Price> getPricesByDateRange(String symbol, Instant from, Instant to, int limit, long offset);
 
   Long getCountByDateRange(String symbol, Instant from, Instant to);
+
+  List<Price> getAllByDateRange(String symbol, Instant from, Instant to);
 }

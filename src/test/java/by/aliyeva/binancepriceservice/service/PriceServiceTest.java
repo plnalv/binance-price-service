@@ -1,5 +1,6 @@
 package by.aliyeva.binancepriceservice.service;
 
+import static by.aliyeva.binancepriceservice.model.enums.Trend.UPWARD;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -16,6 +17,7 @@ import by.aliyeva.binancepriceservice.mapper.PriceMapper;
 import by.aliyeva.binancepriceservice.model.dto.AveragePriceResponse;
 import by.aliyeva.binancepriceservice.model.dto.PriceDto;
 import by.aliyeva.binancepriceservice.model.dto.PricePageResponse;
+import by.aliyeva.binancepriceservice.model.dto.TrendResponse;
 import by.aliyeva.binancepriceservice.model.entity.Price;
 import by.aliyeva.binancepriceservice.repository.PriceDao;
 import by.aliyeva.binancepriceservice.utils.TestDataLoader;
@@ -50,6 +52,9 @@ public class PriceServiceTest {
 
   @Mock
   private PriceMapper priceMapper;
+
+  @Mock
+  private TrendCalculator trendCalculator;
 
   @InjectMocks
   private PriceService priceService;
@@ -266,9 +271,33 @@ public class PriceServiceTest {
     }
   }
 
-  // todo
   @Nested
   class GetTrendTests {
 
+    @Test
+    void getTrend_WhenValid_ThenDelegatesToCalculator() {
+      // arrange
+      when(priceDao.getAllByDateRange(SYMBOL, FROM, TO)).thenReturn(allPrices);
+      when(trendCalculator.calculate(allPrices)).thenReturn(UPWARD);
+
+      // act
+      TrendResponse result = priceService.getTrend(SYMBOL, FROM, TO);
+
+      // assert
+      assertAll(
+          () -> assertThat(result.symbol()).isEqualTo(SYMBOL),
+          () -> assertThat(result.startDate()).isEqualTo(FROM),
+          () -> assertThat(result.endDate()).isEqualTo(TO),
+          () -> assertThat(result.trend()).isEqualTo(UPWARD)
+      );
+      verify(trendCalculator).calculate(allPrices);
+    }
+
+    @Test
+    void getTrend_WhenFromAfterTo_ThenThrowInvalidRequestException() {
+      assertThatThrownBy(() -> priceService.getTrend(SYMBOL, TO, FROM))
+          .isInstanceOf(InvalidRequestException.class);
+      verify(trendCalculator, never()).calculate(any());
+    }
   }
 }
